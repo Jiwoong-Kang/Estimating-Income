@@ -32,12 +32,10 @@
   },
   "test": {
     "accuracy": 0.7637737239727289,
-    "balanced_accuracy": 0.5,
     "precision": 0.0,
     "recall": 0.0,
     "f1": 0.0,
-    "roc_auc": 0.5,
-    "average_precision": 0.23622627602727106
+    "roc_auc": 0.5
   },
   "confusion_matrix": [
     [

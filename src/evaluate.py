@@ -4,8 +4,6 @@ from sklearn.base import BaseEstimator, ClassifierMixin
 import json
 from sklearn.metrics import (
     accuracy_score,
-    average_precision_score,
-    balanced_accuracy_score,
     confusion_matrix,
     f1_score,
     precision_score,
@@ -73,12 +71,10 @@ def evaluate_on_test(pipe, X_train, y_train, X_test, y_test):
     y_score = _positive_scores(pipe, X_test)
     metrics = {
         "accuracy": float(accuracy_score(y_test, y_pred)),
-        "balanced_accuracy": float(balanced_accuracy_score(y_test, y_pred)),
         "precision": float(precision_score(y_test, y_pred, zero_division=0)),
         "recall": float(recall_score(y_test, y_pred)),
         "f1": float(f1_score(y_test, y_pred)),
         "roc_auc": float(roc_auc_score(y_test, y_score)),
-        "average_precision": float(average_precision_score(y_test, y_score)),
     }
    
     cm = confusion_matrix(y_test, y_pred)

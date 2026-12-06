@@ -61,7 +61,7 @@ Files under `data/adult/` (`adult.data`, `adult.test`, `adult.names`).
 2. Open a notebook under `notebooks/` and run top to bottom.
 3. Notebooks use `sys.path.append("..")` to import `src/`.
 
-Suggested order: `01_eda` → `02_dummy` → model notebooks → `13` / `14` ensembles → `15_mlp` → comparison.
+Suggested order: `01_eda` → `02_dummy` → `03`–`10` models → `11_clustering` → `12_bias_variance` → `13` / `14` ensembles → `15_mlp`. The comparison lives in `results/*.json`, not in a separate notebook.
 
 ## Evaluation
 
@@ -71,16 +71,17 @@ From `src/evaluate.py`:
 |---|---|
 | `RANDOM_STATE` | `42` |
 | CV | 5-fold `StratifiedKFold` (shuffle=True) |
-| Metrics | accuracy, balanced_accuracy, f1, roc_auc, average_precision |
-| Test | full train fit + confusion matrix on `adult.test` |
+| Metrics | accuracy, precision, recall, f1, roc_auc |
+| Selection | CV mean F1; the test set is not used to choose settings |
+| Test | one full-train fit, then metrics and a confusion matrix on `adult.test` |
 
-Scores use `predict_proba` when available, otherwise `decision_function`.
+Accuracy, precision, recall, and F1 use `predict`. ROC-AUC uses `predict_proba` when the model has it, otherwise `decision_function`.
 
 ## Tuning vs fixed settings
 
-- **Base models** (e.g. tree depth, k-NN `k`, SVM `C`): candidates + CV where useful; choices stored in JSON `extra`.
-- **Ensembles**: often fix `n_estimators=100` (and GB `learning_rate=0.1`) to compare *methods* fairly.
-- **MLP**: fixed architecture `(64, 32)`, ReLU, adam; `max_iter=300` chosen over 500 after a Test check (more iterations ≠ better).
+- **Base models** (e.g. tree depth, k-NN `k`, SVM `C`): candidates compared by CV mean F1; the chosen value is stored in JSON `extra`.
+- **Ensembles**: bagging, random forest, AdaBoost, and gradient boosting fix `n_estimators=100` (GB also fixes `learning_rate=0.1`) so the comparison is about the method.
+- **MLP**: fixed architecture `(64, 32)`, ReLU, adam; `max_iter=300` chosen over 500 by CV mean F1. More iterations were not better.
 - **Clustering**: choose `k` with Elbow / Silhouette (not a classification grid).
 - **Bias–variance**: vary complexity on purpose; the curve matters more than a single “best” setting.
 
