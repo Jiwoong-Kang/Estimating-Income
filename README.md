@@ -92,6 +92,7 @@ Estimating-Income/
 ├── data/adult/          # UCI Adult files
 ├── notebooks/           # EDA, models, clustering, bias–variance, ensembles
 ├── results/             # saved metrics JSON
+├── final_report/        # written report is in this folder
 ├── src/
 │   ├── data.py          # load train/test
 │   ├── preprocess.py    # shared preprocessing pipeline
