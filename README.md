@@ -61,7 +61,7 @@ Files under `data/adult/` (`adult.data`, `adult.test`, `adult.names`).
 2. Open a notebook under `notebooks/` and run top to bottom.
 3. Notebooks use `sys.path.append("..")` to import `src/`.
 
-Suggested order: `01_eda` → `02_dummy` → `03`–`10` models → `11_clustering` → `12_bias_variance` → `13` / `14` ensembles → `15_mlp`. The comparison lives in `results/*.json`, not in a separate notebook.
+Suggested order: `01_eda` → `02_dummy` → `03`–`10` models → `13` / `14` ensembles → `15_mlp`. The comparison lives in `results/*.json`. `11_clustering` and `12_bias_variance` are not part of that comparison and are not used to choose a model.
 
 ## Evaluation
 
