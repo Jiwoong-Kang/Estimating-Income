@@ -32,17 +32,17 @@ The goal is not only to train models, but to **understand the data**, build a **
 | `08_decision_tree.ipynb` | Decision tree |
 | `09_naive_bayes.ipynb` | Gaussian Naive Bayes (`dense=True`) |
 | `10_logistic_regression.ipynb` | Logistic regression |
-| `11_clustering.ipynb` | K-means (Elbow / Silhouette, then income rates) |
-| `12_bias_variance.ipynb` | Bias–variance via train vs CV F1 |
-| `13_bagging.ipynb` | Bagging vs Random Forest |
-| `14_boosting.ipynb` | AdaBoost vs Gradient Boosting |
-| `15_mlp.ipynb` | Multilayer Perceptron (`MLPClassifier`) |
+| `11_bagging.ipynb` | Bagging vs Random Forest |
+| `12_boosting.ipynb` | AdaBoost vs Gradient Boosting |
+| `13_mlp.ipynb` | Multilayer Perceptron (`MLPClassifier`) |
+| `14_clustering.ipynb` | K-means (Elbow / Silhouette, then income rates) |
+| `15_bias_variance.ipynb` | Bias–variance via train vs CV F1 |
 
 ## Setup
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
+source venv/bin/activate 
 pip install -r requirements.txt
 ```
 
@@ -61,7 +61,7 @@ Files under `data/adult/` (`adult.data`, `adult.test`, `adult.names`).
 2. Open a notebook under `notebooks/` and run top to bottom.
 3. Notebooks use `sys.path.append("..")` to import `src/`.
 
-Suggested order: `01_eda` → `02_dummy` → `03`–`10` models → `13` / `14` ensembles → `15_mlp`. The comparison lives in `results/*.json`. `11_clustering` and `12_bias_variance` are not part of that comparison and are not used to choose a model.
+Suggested order: `01_eda` → `02_dummy` → `03`–`10` models → `11_bagging` / `12_boosting` ensembles → `13_mlp`. The comparison lives in `results/*.json`. `14_clustering` and `15_bias_variance` are not part of that comparison and are not used to choose a model.
 
 ## Evaluation
 
